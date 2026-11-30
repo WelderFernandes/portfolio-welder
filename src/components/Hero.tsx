@@ -61,7 +61,7 @@ export function Hero() {
         </div>
         <div className="hero-portrait" data-enter="" style={css({ "--d": 350, "--rise": "60px" })}>
           <div className="hero-photo">
-            <Image src="/me.jpg" alt={`Foto de ${personalInfo.name}`} fill priority sizes="(min-width: 768px) 540px, 80vw" />
+            <Image src="/me.png" alt={`Foto de ${personalInfo.name}`} fill priority sizes="(min-width: 768px) 540px, 80vw" />
           </div>
         </div>
       </div>
