@@ -33,15 +33,21 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#e9eceb",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#e9eceb" },
+    { media: "(prefers-color-scheme: dark)", color: "#0e1517" },
+  ],
 };
+
+// Roda antes da pintura: liga as animações e aplica o tema salvo (ou o do sistema) sem piscar
+const bootScript = `(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))d.classList.add('dark')}catch(e){}})()`;
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="pt-BR" className={`${interTight.variable} ${plexMono.variable}`} suppressHydrationWarning>
       <head>
-        {/* Liga os estados iniciais das animações só quando há JS (sem JS, tudo aparece) */}
-        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+        {/* Liga os estados iniciais das animações só quando há JS (sem JS, tudo aparece) e aplica o tema */}
+        <script dangerouslySetInnerHTML={{ __html: bootScript }} />
       </head>
       <body>{children}</body>
     </html>

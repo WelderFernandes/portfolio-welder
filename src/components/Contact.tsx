@@ -1,15 +1,19 @@
 import { personalInfo } from "@/data/portfolio";
+import { ContactChat } from "./ContactChat";
 import { ScrollWords } from "./Motion";
 import { SectionHead } from "./SectionHead";
-import { ArrowRight, ArrowUpRight, GithubIcon, LinkedinIcon, MailIcon, PinIcon } from "./icons";
+import { ArrowUpRight, GithubIcon, LinkedinIcon, MailIcon, PinIcon, WhatsappIcon } from "./icons";
 
 const css = (v: Record<string, string | number>) => v as React.CSSProperties;
 
 export function Contact() {
   const links = [
+    ...(personalInfo.whatsapp
+      ? [{ href: `https://wa.me/${personalInfo.whatsapp}`, icon: <WhatsappIcon />, name: "WhatsApp", handle: "Mensagem direta", external: true }]
+      : []),
     { href: personalInfo.github, icon: <GithubIcon />, name: "GitHub", handle: `@${personalInfo.githubUser}`, external: true },
     { href: personalInfo.linkedin, icon: <LinkedinIcon />, name: "LinkedIn", handle: personalInfo.linkedinHandle, external: true },
-    { href: `mailto:${personalInfo.email}`, icon: <MailIcon />, name: "E-mail", handle: "Escrever", external: false },
+    { href: `mailto:${personalInfo.email}`, icon: <MailIcon />, name: "E-mail", handle: personalInfo.email, external: false },
   ];
 
   return (
@@ -18,15 +22,7 @@ export function Contact() {
       <ScrollWords as="h2" id="contact-title" className="display contact-h" text="Vamos conversar?" />
       <div className="contact-grid">
         <div data-reveal="" style={css({ "--i": 1 })}>
-          <p className="k mono">E-mail</p>
-          <a href={`mailto:${personalInfo.email}`} className="contact-mail">
-            {personalInfo.email}
-          </a>
-          <span className="hero-cta" style={{ marginTop: 28 }}>
-            <a href={`mailto:${personalInfo.email}`} className="btn">
-              Enviar e-mail <ArrowRight />
-            </a>
-          </span>
+          <ContactChat />
         </div>
         <ul className="socials-list" data-reveal-group="">
           {links.map((l, i) => (
@@ -39,7 +35,7 @@ export function Contact() {
               </a>
             </li>
           ))}
-          <li data-reveal-item="" style={css({ "--i": 4 })}>
+          <li data-reveal-item="" style={css({ "--i": links.length + 1 })}>
             <span className="loc">
               <PinIcon />
               <span className="name">Localização</span>

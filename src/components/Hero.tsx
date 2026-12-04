@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { personalInfo } from "@/data/portfolio";
 import { ArrowRight } from "./icons";
+import { BorderBeam } from "./BorderBeam";
 
 const css = (v: Record<string, string | number>) => v as React.CSSProperties;
 
@@ -59,9 +60,11 @@ export function Hero() {
             </span>
           </h1>
         </div>
-        <div className="hero-portrait" data-enter="" style={css({ "--d": 350, "--rise": "60px" })}>
+        <div className="hero-portrait">
           <div className="hero-photo">
-            <Image src="/me.jpg" alt={`Foto de ${personalInfo.name}`} fill priority sizes="(min-width: 768px) 540px, 80vw" />
+            <Image src="/me.webp" alt={`Foto de ${personalInfo.name}`} fill priority sizes="(min-width: 768px) 540px, 80vw" />
+            <BorderBeam />
+            <BorderBeam delay={4.5} colorFrom="var(--petrol-2)" colorTo="var(--petrol)" />
           </div>
         </div>
       </div>

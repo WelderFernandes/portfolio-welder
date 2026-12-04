@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { personalInfo } from "@/data/portfolio";
 import { ArrowRight, MenuIcon } from "./icons";
+import { ThemeToggler } from "./ThemeToggler";
 
 const NAV = [
   { id: "projects", label: "Projetos", num: "02" },
@@ -105,6 +106,7 @@ export function Header() {
             </ul>
           </nav>
           <div className="header-actions">
+            <ThemeToggler />
             <a href="#contact" className="cta-pill">
               Fale comigo <ArrowRight />
             </a>
