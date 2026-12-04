@@ -56,7 +56,26 @@ export const PinIcon = () => (
 
 export const CheckIcon = () => (
   <svg width={20} height={20} viewBox="0 0 20 20" aria-hidden="true">
-    <circle cx="10" cy="10" r="9" fill="var(--petrol)" />
-    <path d="M6 10.5L8.7 13L14 7.5" fill="none" stroke="var(--paper)" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" />
+    <circle cx="10" cy="10" r="9" fill="var(--fill)" />
+    <path d="M6 10.5L8.7 13L14 7.5" fill="none" stroke="var(--on-fill)" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+);
+
+export const WhatsappIcon = ({ size = 22 }: { size?: number }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" {...base}>
+    <path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.3z" />
+    <path d="M9 8.6c0 3.3 2.9 6.3 6.3 6.3l.9-1.6-2-.9-.8.9c-1.2-.5-2.3-1.6-2.8-2.8l.9-.8-.9-2-1.6.9z" />
+  </svg>
+);
+
+export const SendIcon = ({ size = 18 }: { size?: number }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" {...base}>
+    <path d="M12 19V5M6 11l6-6 6 6" />
+  </svg>
+);
+
+export const PencilIcon = ({ size = 14 }: { size?: number }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" {...base}>
+    <path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4" />
   </svg>
 );

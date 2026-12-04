@@ -49,7 +49,7 @@ export function About() {
         </div>
         <figure className="portrait photo" data-reveal="" style={css({ "--i": 2, "--rise": "40px" })}>
           <figcaption className="mono">{personalInfo.locationShort}</figcaption>
-          <Image src="/me.png" alt={`Foto de ${personalInfo.name}`} fill sizes="(min-width: 768px) 50vw, 100vw" />
+          <Image src="/me.webp" alt={`Foto de ${personalInfo.name}`} fill sizes="(min-width: 768px) 50vw, 100vw" />
         </figure>
       </div>
     </section>

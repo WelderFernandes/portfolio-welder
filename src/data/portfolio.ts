@@ -16,6 +16,8 @@ export const personalInfo = {
     "Tenho experiência tanto no desenvolvimento frontend, criando interfaces modernas e responsivas, quanto no backend, construindo APIs robustas e escaláveis. Também trabalho com bancos de dados relacionais e tenho conhecimento em DevOps e deploy de aplicações.",
   ],
   email: "welderx3@gmail.com",
+  /** WhatsApp só com dígitos, com DDI e DDD (ex.: 5527999999999). Vazio = o chat envia por e-mail. */
+  whatsapp: "5527988217570",
   linkedin: "https://www.linkedin.com/in/welder-n-fernandes",
   linkedinHandle: "welder-n-fernandes",
   github: "https://github.com/WelderFernandes",
